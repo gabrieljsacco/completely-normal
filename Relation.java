@@ -12,7 +12,9 @@ public class Relation {
 
     MVDSet mvds;
     Set<String> attributes;
-
+        
+    //TO-DO: figure out how to preserve candidate key as best possible
+    //this might involve distinguishing FDs and MVDs
     /**
      * Creates a completely empty relation.
      */
@@ -29,7 +31,7 @@ public class Relation {
         this.mvds = mvds;
         this.attributes = attrs;
     }
-
+    
     /**
      * Add specified MVD to MVD set
      * 

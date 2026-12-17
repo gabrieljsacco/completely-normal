@@ -4,7 +4,7 @@ import java.util.TreeSet;
 
 /**
  * 
- * <<READ, BUT DO NOT MODIFY THIS FILE>>
+ * 
  * This class represents a multivalued dependency.
  * 
  * @author David
