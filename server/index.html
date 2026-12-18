@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <title>Fourth Normal Form</title>
+    </head>
+    <body>
+        <div class="content">
+            <div class="relation-info">
+                <div class="attribute-info">
+                    <div class="tools">
+                        <div class="tool-label">
+                            <span>Attributes</span>
+                        </div>
+                        <div class="tool-button">
+                            <button class="add-attribute">Add Attribute</button>
+                        </div>
+                    </div>
+                    <div class="attributes info-container">
+
+                    </div>
+                </div>
+                <div class="mvds-info">
+                    <div class="tools">
+                        <div class="tool-label">
+                            <span class="instructions">Dependencies</span>
+                        </div>
+                        <div class="tool-button">
+                            <button class="add-dependency">Add Dependency</button>
+                            <button class="dependency-control done">Next</button>
+                            <button class="dependency-control cancel">Cancel</button>
+                        </div>
+                    </div>
+                    <div class="dependencies info-container">
+
+                    </div>
+                </div>
+            </div>
+            <div class="relation-container">
+                <div class="relation">
+
+                </div>
+                <div class="submit-container">
+                    <button class="submit">Submit</button>
+                </div>
+            </div>
+        </div>
+        <div class="response-container">
+            <h1 style="width: 100%; text-align: center;">Split Relations:</h1>
+        </div>
+        <script src="info_panel.js"></script>
+        <script src="relation.js"></script>
+        <script src="submit.js"></script>
+    </body>
+</html>
