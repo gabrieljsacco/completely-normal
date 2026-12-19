@@ -1,18 +1,24 @@
 $('.submit').onclick = async () => {
     const response = await fetch('/input', {
         method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
         body: JSON.stringify([attributes, fds, mvds]),
     });
     const relations = await response.json();
+
+    
     const relationContainer = $('.response-container');
     while ([...relationContainer.children].length > 1) {
         relationContainer.removeChild(relationContainer.children[1]);
     }
     for (const relation of relations) {
-        createRelation(relation);
+        createRelation(relation.attributes);
     }
     relationContainer.style.display = 'flex';
     window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
+    
 }
 
 const createRelation = attributes => {
