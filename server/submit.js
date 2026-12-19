@@ -1,6 +1,9 @@
 $('.submit').onclick = async () => {
-    const response = await fetch('/input', {
+    const response = await fetch('http://localhost:8080/input', {
         method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
         body: JSON.stringify([attributes, fds, mvds]),
     });
     const relations = await response.json();

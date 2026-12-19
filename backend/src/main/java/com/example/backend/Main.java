@@ -1,3 +1,5 @@
+package com.example.backend;
+
 import java.util.HashSet;
 import java.util.Set;
 
@@ -15,7 +17,7 @@ public class Main {
             System.out.println(relation);
         }
 
-        Set<String> attribSetExt = new HashSet(attribSet);
+        Set<String> attribSetExt = new HashSet<>(attribSet);
         attribSetExt.add("extracurricular");
         MVD mvd3 = new MVD(Set.of("studentName"), Set.of("extracurricular"));
         MVDSet mvdsExt = new MVDSet(mvds);
