@@ -1,4 +1,5 @@
 package com.example.backend;
+
 import java.util.HashSet;
 import java.util.Set;
 
@@ -26,21 +27,98 @@ public class Splitter {
             if (!isSuperkey(r,mvd.getLeft()) && !isTrivial(r, mvd)) { // LHS is not a superkey, and mvd is not trivial
 
                 // Make relation for violating MVD
+                
+                Set<String> violatorAttrs = new HashSet<>();
+                violatorAttrs.addAll(mvd.getLeft());
+                violatorAttrs.addAll(mvd.getRight());
+                
                 MVDSet violatorMVD = new MVDSet(mvd);
-                Set<String> violatorCandKey = new HashSet<>();
-                violatorCandKey.addAll(mvd.getLeft());
-                violatorCandKey.addAll(mvd.getRight());
-                Relation violator = new Relation(violatorMVD, violatorCandKey);
+                MVDSet violatorFD = new MVDSet();
+                
+                for(MVD othermvd : mvds){
+                    //if the mvd relies on attributes that no longer exist, it fizzles
+                    if(violatorAttrs.containsAll(othermvd.getLeft())){
+                        
+                        Set<String> newRHS = othermvd.getRight();
+                        newRHS.retainAll(violatorAttrs); //mvd cannot determine attrs that do not exist
+                        
+                        MVD newmvd = new MVD(othermvd.getLeft(), newRHS);
+                        
+                        //if the mvd no longer determines anything, it fizzles
+                        if(!newmvd.getRight().isEmpty()){
+                            violatorMVD.add(newmvd);
+                        }
+                        
+                    }
+                }
+                
+                for(MVD fd : r.getFDs()){
+                    //if the fd relies on attributes that no longer exist, it fizzles
+                    if(violatorAttrs.containsAll(fd.getLeft())){
+                        
+                        Set<String> newRHS = fd.getRight();
+                        newRHS.retainAll(violatorAttrs); //fd cannot determine attrs that do not exist
+                        
+                        MVD newfd = new MVD(fd.getLeft(), newRHS);
+                        
+                        //if the fd no longer determines anything, it fizzles
+                        if(!newfd.getRight().isEmpty()){
+                            violatorFD.add(newfd);
+                        }
+                        
+                    }
+                }
+                
+                Relation violator = new Relation(violatorMVD, violatorAttrs, violatorFD);
                 if (violator.numAttributes() <= 2) { // No MVDs for relations with less than 3 attributes
                     violator.clearMVDs();
                 }
-
+                
+                
                 // Make relation for remaining MVDs
-                MVDSet remainderMVDs = new MVDSet(mvds);
-                remainderMVDs.remove(mvd);
-                Set<String> remainderCandKey = new HashSet<>(candKey);
-                remainderCandKey.removeAll(mvd.getRight());
-                Relation remainder = new Relation(remainderMVDs, remainderCandKey);
+                
+                Set<String> remainderAttrs = new HashSet<>();
+                remainderAttrs.addAll(r.getAttributes());
+                remainderAttrs.removeAll(mvd.getRight());
+                
+                MVDSet remainderMVD = new MVDSet();
+                MVDSet remainderFD = new MVDSet();
+                
+                for(MVD othermvd : mvds){
+                    //if the mvd relies on attributes that no longer exist, it fizzles
+                    if(remainderAttrs.containsAll(othermvd.getLeft())){
+                        
+                        Set<String> newRHS = othermvd.getRight();
+                        newRHS.retainAll(remainderAttrs); //mvd cannot determine attrs that do not exist
+                        
+                        MVD newmvd = new MVD(othermvd.getLeft(), newRHS);
+                        
+                        //if the mvd no longer determines anything, it fizzles
+                        if(!newmvd.getRight().isEmpty()){
+                            remainderMVD.add(newmvd);
+                        }
+                        
+                    }
+                }
+                
+                for(MVD fd : r.getFDs()){
+                    //if the fd relies on attributes that no longer exist, it fizzles
+                    if(remainderAttrs.containsAll(fd.getLeft())){
+                        
+                        Set<String> newRHS = fd.getRight();
+                        newRHS.retainAll(remainderAttrs); //fd cannot determine attrs that do not exist
+                        
+                        MVD newfd = new MVD(fd.getLeft(), newRHS);
+                        
+                        //if the fd no longer determines anything, it fizzles
+                        if(!newfd.getRight().isEmpty()){
+                            remainderFD.add(newfd);
+                        }
+                        
+                    }
+                }
+                
+                Relation remainder = new Relation(remainderMVD, remainderAttrs, remainderFD);
                 if (remainder.numAttributes() <= 2) { // No MVDs for relations with less than 3 attributes
                     remainder.clearMVDs();
                 }
