@@ -1,11 +1,19 @@
 package com.example.backend;
 
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.boot.jackson.autoconfigure.JacksonProperties.Json;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-//import org.springframework.web.bind.annotation.RequestMapping;
+
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+
+import javax.print.attribute.HashAttributeSet;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -14,24 +22,50 @@ import org.json.JSONObject;
 @CrossOrigin(origins = "http://localhost:3000")
 public class Controller {
 
-    @PostMapping("/input") //change to the actual user input url
-    public String getRelationData(@RequestBody String dataString) {
-        System.out.println(dataString);
-        String[] relationData = dataString.substring(1, dataString.length()).split("[\\[\\]]");
-        for (int i = 0; i < relationData.length; i++) {
-            System.out.println(relationData[i]);
-        }
-        
-        /* 
-        System.out.println("\n attributes:");
-        System.out.println(relationData[0]);
-        System.out.println("\n fds:");
-        System.out.println(relationData[1]);
-        System.out.println("\n mvds:");
-        System.out.println(relationData[2]);
-        */
-        //run the algo from here, pass in relationData
-        return "recieved!";
+    @PostMapping("/input") 
+    public Set<Relation> getRelationData(@RequestBody String dataString) {
 
+        JSONArray fullArray = new JSONArray(dataString);
+        Set<String> attrs = new HashSet<>();
+        JSONArray attArray = fullArray.getJSONArray(0);
+
+        for (int i = 0; i < attArray.length(); i++) {
+            attrs.add(attArray.getString(i));
+        }
+
+        MVDSet fds = parseMVDSet(fullArray.getJSONArray(1));
+        MVDSet mvds = parseMVDSet(fullArray.getJSONArray(2));
+
+        Relation relation = new Relation(mvds, attrs, fds);
+        Set<Relation> splitRelation = Splitter.split4NF(relation);
+
+        return splitRelation;
+
+    }
+
+    private MVDSet parseMVDSet(JSONArray array){
+        MVDSet result = new MVDSet();
+
+        for (int i = 0; i < array.length(); i++) {
+            JSONArray dependency = array.getJSONArray(i);
+
+            Set<String> lset = new HashSet<>();
+            Set<String> rset = new HashSet<>();
+
+            JSONArray lArray = dependency.getJSONArray(0);
+            JSONArray rArray = dependency.getJSONArray(1);
+
+            for (int j = 0; j < lArray.length(); j++) {
+                lset.add(lArray.getString(j));
+            }
+
+            for (int j = 0; j < rArray.length(); j++) {
+                rset.add(rArray.getString(j));
+            }
+
+            result.add(new MVD(lset, rset));
+        }
+
+        return result;
     }
 }
