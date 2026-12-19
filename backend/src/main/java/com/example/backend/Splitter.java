@@ -23,7 +23,7 @@ public class Splitter {
         MVDSet mvds = r.getMVDs();
         Set<String> candKey = r.getAttributes();
         for (MVD mvd : mvds) {
-            if (!isSuperkey(r,mvd.getLeft())) { // LHS is not a superkey
+            if (!isSuperkey(r,mvd.getLeft()) && !isTrivial(r, mvd)) { // LHS is not a superkey, and mvd is not trivial
 
                 // Make relation for violating MVD
                 MVDSet violatorMVD = new MVDSet(mvd);
@@ -76,6 +76,22 @@ public class Splitter {
         }
         
         return false;
+    }
+
+    private static boolean isTrivial(Relation r, MVD mvd){
+        Set<String> left = mvd.getLeft();
+        Set<String> right = mvd.getRight();
+        
+        //right is a subset of left
+        if(left.containsAll(right)){
+            return true;
+        }
+
+        //left union right = r
+        Set<String> combined = new HashSet<>(left);
+        combined.addAll(right);
+
+        return combined.equals(r.getAttributes());
     }
 
 }

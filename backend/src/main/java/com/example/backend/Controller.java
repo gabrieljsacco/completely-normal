@@ -1,30 +1,20 @@
 package com.example.backend;
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.boot.jackson.autoconfigure.JacksonProperties.Json;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
-import javax.print.attribute.HashAttributeSet;
-
 import org.json.JSONArray;
-import org.json.JSONObject;
 
 @RestController
-//@RequestMapping("/api")
-@CrossOrigin(origins = "http://localhost:3000")
 public class Controller {
 
     @PostMapping("/input") 
     public Set<Relation> getRelationData(@RequestBody String dataString) {
-
         JSONArray fullArray = new JSONArray(dataString);
         Set<String> attrs = new HashSet<>();
         JSONArray attArray = fullArray.getJSONArray(0);

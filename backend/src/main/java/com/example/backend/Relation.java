@@ -1,8 +1,6 @@
 package com.example.backend;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.Iterator;
-import java.util.TreeSet;
 
 /**
  * Data structure to store information for a relation.
