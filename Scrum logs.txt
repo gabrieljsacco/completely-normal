@@ -1,0 +1,53 @@
+Scrum week 1:
+We each agreed that we would each research multivalued dependencies and we met to complete the project proposal and discuss expectations.
+
+Scrum week 2: no meeting - thanksgiving break
+
+Scrum week 3:
+We each did our own research and gained an understanding of multivalued dependencies and distributed work for preparing for the presentation
+
+Nova:
+Hope to have done: get added to GitHub repo, start slides for presentation 
+Might impede: Gabe not creating the repo
+
+Elii:
+Hope to have done: set up GitHub functionality in bluej and start working on slides
+Might impede: GitHub is confusing
+
+Gabe: 
+Hope to have done: set up GitHub repo and set up IDE work environment, and start working on slides
+Might impede: GitHub is confusing and lots of homework for other classes
+
+
+Scrum week 4:
+Nova: 
+Accomplished: wrote demo and made slides for presentation
+Hope to have done: start working on frontend for project
+Might impede: Work in other classes
+
+Elii: 
+Accomplished: Set up bluej with GitHub functionality and made slides for presentation
+Hope to have done: start working on implementing the splitting algorithm
+Might impede: lots of other work
+
+Gabe: 
+Accomplished: set up GitHub repo and VSCode and made slides for presentation
+Hope to have done: start researching how to connect javascript frontend to java backend
+Might impede: Not very familiar with doing this and lots of other work
+
+
+Scrum week 5:
+Nova: 
+Accomplished: Started working on frontend for project
+Hope to have done: finish implementing the frontend and make it look nice
+Might impede: other finals and projects
+
+Elii: 
+Accomplished: Started work on the splitting algorithm
+Hope to have done: splitting algorithm and updating the relation class
+Might impede: lots of work for other classes
+
+Gabe: 
+Accomplished: Started researching spring boot, maven, and connecting frontend to backend
+Hope to have done: better understanding of spring boot, properly parsing requests from frontend, connection between frontend and backend
+Might impede: lots of work for other classes
