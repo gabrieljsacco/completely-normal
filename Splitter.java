@@ -22,7 +22,7 @@ public class Splitter {
         MVDSet mvds = r.getMVDs();
         Set<String> candKey = r.getAttributes();
         for (MVD mvd : mvds) {
-            if (!mvd.leftContains(candKey)) { // LHS is not a superkey
+            if (!isSuperkey(r,mvd.getLeft())) { // LHS is not a superkey
 
                 // Make relation for violating MVD
                 MVDSet violatorMVD = new MVDSet(mvd);
@@ -56,6 +56,25 @@ public class Splitter {
         Set<Relation> relation = new HashSet<>();
         relation.add(r);
         return relation;
+    }
+    
+    private static boolean isSuperkey(Relation r, Set<String> key){
+        Set<String> attrClosure = new HashSet<String>(key);
+        Set<String> prev = null;
+        
+        while(!attrClosure.equals(prev)){
+            prev = new HashSet<String>(attrClosure);
+            for(MVD fd : r.getFDs()){
+                if(attrClosure.containsAll(fd.getLeft())){
+                    attrClosure.addAll(fd.getRight());
+                    if(attrClosure.equals(r.getAttributes())){
+                        return true; // key must be a superkey
+                    }
+                }
+            }
+        }
+        
+        return false;
     }
 
 }
